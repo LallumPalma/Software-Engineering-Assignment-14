@@ -71,8 +71,9 @@ describe('Smart Campus Task #04 - Booking Tests', () => {
     expect(result.status).toBe('unavailable');
 
     if (result.status === 'unavailable') {
-      expect(result.reason).toContain('120 minutes');
-      expect(result.reason).toContain('121 minutes');
+      expect(result.reason).toBe(
+  'Duration cannot exceed 120 minutes. You entered 121 minutes.'
+);
     }
   });
 
