@@ -40,7 +40,8 @@ export function checkAvailability({ room, start, end, now }: CheckParams): Avail
   }
   const duration = end - start;
   if (duration > 120) {
-    return { status: 'unavailable', reason: `Bookings can last at most 120 minutes. Your request is ${duration} minutes.` };
+    return { status: 'unavailable', reason: `Duration cannot exceed 120 minutes.
+Maximum allowed duration is 120 minutes.` };
   }
   if (room.blocked) {
     return { status: 'unavailable', reason: `${room.name} is currently blocked and cannot be booked.` };
